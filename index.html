@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>asakue — Даниил Гуржий · Software & Design Engineer</title>
+    <meta
+      name="description"
+      content="Персональный сайт-визитка и портфолио Даниила Гуржия (github.com/asakue): веб-продукты, API-инфраструктура на Go, прикладной ML и open-source инструменты."
+    />
+    <meta property="og:title" content="asakue — Даниил Гуржий · Software & Design Engineer" />
+    <meta
+      property="og:description"
+      content="Персональный сайт-визитка и портфолио Даниила Гуржия (github.com/asakue): веб-продукты, API-инфраструктура на Go, прикладной ML и open-source инструменты."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme-preference');
+          if (stored === 'dark') {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-[#F5F5F3] text-[#111111] dark:bg-[#0E0E10] dark:text-[#F5F5F3] antialiased selection:bg-[#FF4D00] selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

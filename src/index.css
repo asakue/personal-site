@@ -1,0 +1,95 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas-light: #F5F5F3;
+  --color-surface-light: #FFFFFF;
+  --color-ink-light: #111111;
+  --color-muted-light: #6E6E73;
+
+  --color-canvas-dark: #0E0E10;
+  --color-surface-dark: #161618;
+  --color-ink-dark: #F5F5F3;
+  --color-muted-dark: #8E8E93;
+
+  --color-signal: #FF4D00;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --hairline: rgba(0, 0, 0, 0.08);
+    --hairline-strong: rgba(0, 0, 0, 0.16);
+  }
+
+  .dark {
+    color-scheme: dark;
+    --hairline: rgba(255, 255, 255, 0.08);
+    --hairline-strong: rgba(255, 255, 255, 0.16);
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: #F5F5F3;
+    color: #111111;
+    scroll-padding-top: 5rem;
+  }
+
+  html.dark {
+    background-color: #0E0E10;
+    color: #F5F5F3;
+  }
+
+  body {
+    overflow-x: clip;
+    transition: background-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Optical compensation for light typography on dark graphite */
+  .dark body {
+    letter-spacing: 0.005em;
+  }
+
+  button,
+  a {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid #FF4D00;
+    outline-offset: 2px;
+  }
+}
+
+.hairline-border {
+  border-color: var(--hairline);
+}
+
+.hairline-border-strong {
+  border-color: var(--hairline-strong);
+}
+
+/* Swiss architectural 12-column background guide lines */
+.swiss-guides {
+  background-image: linear-gradient(
+    to right,
+    var(--hairline) 1px,
+    transparent 1px
+  );
+  background-size: calc(100% / 12) 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
