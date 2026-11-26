@@ -1,3 +1,8 @@
+import sonoraImg from '../assets/images/project_pulse_telemetry_1795728045949.jpg';
+import gatewayImg from '../assets/images/project_monolith_cli_1795728043688.jpg';
+import detectorImg from '../assets/images/project_grid_engine_1795728042935.jpg';
+import projectorImg from '../assets/images/project_kinetik_ui_1795728042971.jpg';
+
 export interface ProjectItem {
   id: string;
   index: string;
@@ -116,7 +121,7 @@ export const PROFILE = {
       repoLabel: 'github.com/asakue/Sonora',
       repoUrl: 'https://github.com/asakue/Sonora',
       liveUrl: 'https://sonora-five-lac.vercel.app',
-      image: '/src/assets/images/project_pulse_telemetry_1795728045949.jpg',
+      image: sonoraImg,
       imageAlt:
         'Минималистичный алюминиевый аудио-контроллер с монохромным анализатором спектра для проекта Sonora',
       gridSpan: 'wide',
@@ -144,7 +149,7 @@ export const PROFILE = {
       ],
       repoLabel: 'github.com/asakue/API-Key-Rate-Limiting-Gateway',
       repoUrl: 'https://github.com/asakue/API-Key-Rate-Limiting-Gateway',
-      image: '/src/assets/images/project_monolith_cli_1795728043688.jpg',
+      image: gatewayImg,
       imageAlt:
         'Графитовый ноутбук со схемой архитектуры обратного прокси API Key Rate-Limiting Gateway',
       gridSpan: 'narrow',
@@ -172,7 +177,7 @@ export const PROFILE = {
       ],
       repoLabel: 'github.com/asakue/object-detector',
       repoUrl: 'https://github.com/asakue/object-detector',
-      image: '/src/assets/images/project_grid_engine_1795728042935.jpg',
+      image: detectorImg,
       imageAlt:
         'Точные измерительные инструменты и калибровочная сетка для системы компьютерного зрения Object Detector',
       gridSpan: 'narrow',
@@ -200,7 +205,7 @@ export const PROFILE = {
       ],
       repoLabel: 'github.com/asakue/android-projector-optimizer',
       repoUrl: 'https://github.com/asakue/android-projector-optimizer',
-      image: '/src/assets/images/project_kinetik_ui_1795728042971.jpg',
+      image: projectorImg,
       imageAlt:
         'Минималистичная панель управления устройствами на мониторе из анодированного алюминия для Android Projector Optimizer',
       gridSpan: 'wide',
