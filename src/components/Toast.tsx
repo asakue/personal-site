@@ -22,9 +22,9 @@ export function Toast({ message }: ToastProps) {
             animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
             exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.98 }}
             transition={TACTILE_SPRING}
-            className="pointer-events-auto flex items-center gap-3 border border-black/12 bg-[#111111] px-4 py-3 text-[#F5F5F3] shadow-lg dark:border-white/15 dark:bg-[#F5F5F3] dark:text-[#111111]"
+            className="pointer-events-auto flex items-center gap-3 border border-[#0A0A0A] bg-[#0A0A0A] px-4 py-3 text-[#F4F3EF] shadow-xl dark:border-[#F4F3EF]/25 dark:bg-[#F4F3EF] dark:text-[#0A0A0A]"
           >
-            <span className="h-2 w-2 shrink-0 bg-[#FF4D00]" aria-hidden="true" />
+            <span className="h-2.5 w-2.5 shrink-0 bg-[#E63329]" aria-hidden="true" />
             <span className="font-mono text-xs uppercase tracking-[0.06em] whitespace-nowrap">
               {message}
             </span>

@@ -10,6 +10,7 @@ export interface ProjectItem {
   title: string;
   category: string;
   year: string;
+  verdict: string;
   summary: string;
   problem: string;
   solution: string;
@@ -21,12 +22,22 @@ export interface ProjectItem {
   liveUrl?: string;
   image: string;
   imageAlt: string;
-  gridSpan: 'wide' | 'narrow';
+  layout: 'feature' | 'split' | 'inverted';
+}
+
+export interface LabRepoItem {
+  code: string;
+  name: string;
+  language: string;
+  year: string;
+  note: string;
+  url: string;
 }
 
 export interface PrincipleItem {
-  index: string;
+  paragraph: string;
   title: string;
+  marginNote: string;
   description: string;
 }
 
@@ -48,16 +59,16 @@ export interface ContactItem {
   external?: boolean;
 }
 
-/**
- * Профиль GitHub: https://github.com/asakue
- * Все данные синхронизированы с реальными репозиториями и стеком Даниила Гуржия.
- */
 export const PROFILE = {
   identity: {
     name: 'Даниил Гуржий',
     handle: 'asakue',
-    role: 'Software & Design Engineer',
-    statusText: 'Открыт к проектам',
+    role: 'Инженер-разработчик',
+    studioTag: 'Личная мастерская кода и интерфейсов',
+    statusText: 'Беру задачи',
+    coordinates: '47.23°N 39.72°E',
+    city: 'Ростов-на-Дону',
+    publicReposCount: '26',
     timezone: 'Europe/Moscow',
     timezoneLabel: 'MSK',
     githubUrl: 'https://github.com/asakue',
@@ -66,32 +77,38 @@ export const PROFILE = {
   },
 
   nav: [
-    { label: 'Проекты', href: '#projects' },
-    { label: 'Подход', href: '#principles' },
-    { label: 'Спецификации', href: '#specs' },
-    { label: 'Контакты', href: '#contacts' },
+    { index: '01', label: 'Работы', href: '#projects' },
+    { index: '02', label: 'Ководство', href: '#principles' },
+    { index: '03', label: 'Спецификации', href: '#specs' },
+    { index: '04', label: 'Связь', href: '#contacts' },
   ],
 
   hero: {
-    manifestoLines: [
-      'Делаю цифровые продукты,',
-      'которые решают задачи.',
-      'Без лишнего шума.',
-    ],
+    clicheCrossed: 'Passionate developer, turning ideas into reality',
+    clicheReplacement: 'Инженер, который просто делает рабочий софт',
+    line1Prefix: 'Делаю софт,',
+    line2Prefix: 'который ',
+    line2Italic: 'не бесит',
+    line2Suffix: '.',
+    line3: 'Без воды и глянца.',
     subtitle:
-      'Даниил Гуржий (asakue) — инженер на стыке веб-интерфейсов, бэкенд-инфраструктуры и прикладного ML. Проектирую быстрые веб-приложения, сетевые прокси на Go, утилиты автоматизации и системы компьютерного зрения.',
+      'Собираю веб-интерфейсы, сетевые прокси на Go, десктоп-утилиты и системы компьютерного зрения. Не продаю воздух — отдаю код, который держит нагрузку и не разваливается через месяц.',
+    crimsonTag: 'ПРИНЦИП СБОРКИ',
+    crimsonStatement: 'Быстро. Жёстко. По делу. Ноль лишних слоёв.',
+    interludeQuote: 'Хороший интерфейс не просит внимания.',
+    interludeAccent: 'Он делает работу.',
     facts: [
       {
-        label: 'РОЛЬ',
-        value: 'Software Engineer · Full-Stack & Systems',
+        label: 'СПЕЦИАЛИЗАЦИЯ',
+        value: 'Full-Stack · Системный бэкенд · Прикладной ML',
       },
       {
-        label: 'ФОКУС',
-        value: 'Web Stack · Go / Backend · ML / CV · Автоматизация',
+        label: 'ИНСТРУМЕНТАРИЙ',
+        value: 'TypeScript · Go · Python · C++ · React · Next.js',
       },
       {
-        label: 'ЛОКАЦИЯ / ФОРМАТ',
-        value: 'Ростов-на-Дону · Удалённо (UTC+3)',
+        label: 'БАЗА И ФОРМАТ',
+        value: 'Ростов-на-Дону (UTC+3) · Удалённо по всему миру',
       },
     ],
   },
@@ -102,29 +119,30 @@ export const PROFILE = {
       index: '01',
       total: '04',
       title: 'Sonora',
-      category: 'Hi-Fi Аудиоплеер · Web & Desktop',
+      category: 'Аудиоплеер · Web & Desktop',
       year: '2026',
+      verdict: 'Собственный стриминг-прокси + 5-полосный EQ без лагов перемотки',
       summary:
-        'Hi-Fi плеер с каталогом SoundCloud v2, умным персональным радио MildWave, 5-полосным эквалайзером и 3D-стерео.',
+        'Hi-Fi плеер с каталогом SoundCloud v2, персональным радио MildWave, 5-полосным эквалайзером и 3D-стерео.',
       problem:
-        'Веб-плееры на базе SoundCloud часто обрывают перемотку треков, перегружены лишним интерфейсом и не дают контроля над обработкой звука.',
+        'Сторонние веб-плееры под SoundCloud обрывают перемотку треков, перегружены мусорными панелями и не дают управлять звуком.',
       solution:
-        'Собрал собственный стриминг-прокси с поддержкой Progressive MP3, HLS и HTTP 206 Range, добавил аудио-движок с 5-полосным EQ, 3D-сценой и быстрым поиском по Ctrl+K.',
+        'Написал свой прокси с поддержкой Progressive MP3, HLS и HTTP 206 Range, собрал 5-полосный эквалайзер, 3D-сцену и мгновенный поиск по Ctrl+K.',
       architecture:
-        'React + TypeScript + Tailwind CSS на клиенте, FastAPI-прокси на Python, упаковка под десктоп через Electron и деплой веб-версии на Vercel.',
-      stack: ['TypeScript', 'React', 'Tailwind CSS', 'FastAPI', 'Electron', 'Vite'],
+        'React + TypeScript + Tailwind CSS на клиенте, FastAPI-прокси на Python, сборка под десктоп в Electron и веб-версия на Vercel.',
+      stack: ['TypeScript', 'React', 'FastAPI', 'Electron', 'Tailwind', 'Vite'],
       metrics: [
-        { label: 'Стриминг', value: 'HTTP 206 + HLS' },
-        { label: 'Звук', value: '5-Band EQ · 3D' },
-        { label: 'Платформы', value: 'Web & Desktop' },
+        { label: 'Поток', value: 'HTTP 206 + HLS' },
+        { label: 'Обработка', value: '5-Band EQ · 3D' },
+        { label: 'Формат', value: 'Web & Desktop' },
       ],
       repoLabel: 'github.com/asakue/Sonora',
       repoUrl: 'https://github.com/asakue/Sonora',
       liveUrl: 'https://sonora-five-lac.vercel.app',
       image: sonoraImg,
       imageAlt:
-        'Минималистичный алюминиевый аудио-контроллер с монохромным анализатором спектра для проекта Sonora',
-      gridSpan: 'wide',
+        'Анодированный алюминиевый аудио-анализатор с монохромной волновой формой для проекта Sonora',
+      layout: 'feature',
     },
     {
       id: 'api-key-gateway',
@@ -133,26 +151,27 @@ export const PROFILE = {
       title: 'API Key & Rate-Limiting Gateway',
       category: 'Инфраструктура · Reverse Proxy',
       year: '2026',
+      verdict: 'Обратный прокси на Go с задержкой меньше 2–5 мс',
       summary:
-        'Высокопроизводительный обратный прокси и шлюз контроля доступа с лимитами Sliding Window и панелью на Next.js.',
+        'Высокопроизводительный шлюз контроля доступа с SHA-256 ключами, Sliding Window лимитами и панелью на Next.js.',
       problem:
-        'Микросервисам нужна централизованная проверка API-ключей, биллинговые квоты и защита от всплесков трафика без просадки задержки.',
+        'Микросервисам нужны единая проверка ключей, месячные квоты и жёсткий лимит запросов без потери пропускной способности.',
       solution:
-        'Реализовал шлюз с задержкой менее 2–5 мс, безопасным SHA-256 хранением ключей, атомарным Sliding Window Rate Limiting на Redis + Lua и L1/L2 кешированием.',
+        'Собрал обратный прокси на Go с атомарным Sliding Window на Redis + Lua, двухуровневым L1/L2 кешем и асинхронной телеметрией.',
       architecture:
-        'Ядро прокси на Go, Lua-скрипты в Redis для лимитов, PostgreSQL для квот и асинхронная телеметрия с административной панелью на Next.js и TypeScript.',
+        'Go Reverse Proxy, Lua-скрипты в Redis, PostgreSQL для биллинга квот и административный интерфейс на Next.js.',
       stack: ['Go', 'TypeScript', 'Next.js', 'Redis', 'Lua', 'PostgreSQL', 'Docker'],
       metrics: [
-        { label: 'Задержка прокси', value: '< 2–5 мс' },
-        { label: 'Алгоритм', value: 'Sliding Window' },
-        { label: 'Кеширование', value: 'L1 / L2 Cache' },
+        { label: 'Задержка', value: '< 2–5 мс' },
+        { label: 'Лимиты', value: 'Sliding Window' },
+        { label: 'Кеш', value: 'L1 / L2' },
       ],
       repoLabel: 'github.com/asakue/API-Key-Rate-Limiting-Gateway',
       repoUrl: 'https://github.com/asakue/API-Key-Rate-Limiting-Gateway',
       image: gatewayImg,
       imageAlt:
-        'Графитовый ноутбук со схемой архитектуры обратного прокси API Key Rate-Limiting Gateway',
-      gridSpan: 'narrow',
+        'Схема архитектуры обратного прокси API Key Rate-Limiting Gateway на графитовом ноутбуке',
+      layout: 'split',
     },
     {
       id: 'object-detector',
@@ -161,115 +180,164 @@ export const PROFILE = {
       title: 'Object Detector',
       category: 'Computer Vision · ML',
       year: '2026',
+      verdict: '80+ классов объектов, трекинг лиц и расчёт дистанции в реальном времени',
       summary:
-        'Real-time компьютерное зрение: детекция более 80 классов объектов, распознавание лиц и оценка дистанции с камеры.',
+        'Пайплайн компьютерного зрения на YOLOv8 и OpenCV с распознаванием лиц, сопровождением объектов и оценкой расстояния.',
       problem:
-        'Готовые демонстрации нейросетей редко объединяют детекцию объектов, межкадровый трекинг и геометрическую оценку расстояния в одном стабильном пайплайне.',
+        'Учебные скрипты детекции обычно рисуют только рамки — без межкадрового трекинга, оценки дистанции и контроля FPS.',
       solution:
-        'Объединил модель YOLOv8 (Ultralytics), каскады Хаара для лиц и глаз, межкадровое сопровождение объектов и расчёт дистанции в реальном времени с мониторингом FPS.',
+        'Объединил YOLOv8 (Ultralytics), каскады Хаара для лиц и глаз, трекинг между кадрами и геометрический расчёт расстояния до цели.',
       architecture:
-        'Python + OpenCV конвейер видеопотока, инференс YOLOv8, модуль калибровки расстояния и детекция неизвестных объектов между кадрами.',
+        'Python + OpenCV видеопоток, инференс YOLOv8, модуль калибровки дистанции и детектор неизвестных объектов.',
       stack: ['Python', 'YOLOv8', 'OpenCV', 'Ultralytics', 'Haar Cascades'],
       metrics: [
-        { label: 'Классы', value: '80+ объектов' },
+        { label: 'Детекция', value: '80+ классов' },
         { label: 'Режим', value: 'Real-Time CV' },
-        { label: 'Метрика', value: 'Оценка дистанции' },
+        { label: 'Геометрия', value: 'Оценка дистанции' },
       ],
       repoLabel: 'github.com/asakue/object-detector',
       repoUrl: 'https://github.com/asakue/object-detector',
       image: detectorImg,
       imageAlt:
-        'Точные измерительные инструменты и калибровочная сетка для системы компьютерного зрения Object Detector',
-      gridSpan: 'narrow',
+        'Швейцарские измерительные инструменты и калибровочная сетка для Object Detector',
+      layout: 'split',
     },
     {
       id: 'android-projector-optimizer',
       index: '04',
       total: '04',
       title: 'Android Projector Optimizer',
-      category: 'Desktop Tool · ADB & Автоматизация',
+      category: 'Десктоп-утилита · ADB',
       year: '2026',
+      verdict: 'Приводит в чувство бюджетные Android-проекторы в один клик',
       summary:
-        'Open-source десктоп-утилита для деблоата, ускорения и удалённого управления бюджетными Android-проекторами по ADB.',
+        'Open-source инструмент под Windows x64 для деблоата, ускорения и управления проекторами HY300 / Magcubic / Wanbo через ADB.',
       problem:
-        'Бюджетные проекторы на Android TV (HY300, HY320, Magcubic, Wanbo) поставляются с тяжёлыми оболочками, рекламой и тормозящим интерфейсом без удобного управления с ПК.',
+        'Дешёвые проекторы на Android TV из коробки забиты рекламой, тормозят на главном экране и неудобно настраиваются пультом.',
       solution:
-        'Создал единое Windows-приложение с подключением по ADB: удаление мусорных пакетов, тонкая оптимизация системы, установка приложений и зеркалирование экрана в один клик.',
+        'Сделал понятную десктопную панель поверх ADB: вычищает системный мусор, ускоряет оболочку, ставит APK и зеркалирует экран.',
       architecture:
-        'Десктопный интерфейс на JavaScript/HTML/CSS поверх автоматизированного ADB-моста и системных скриптов с готовыми сборками под Windows x64.',
+        'Десктопный клиент на JavaScript/HTML/CSS поверх автоматизированного ADB-моста с готовыми релизами под Windows x64.',
       stack: ['JavaScript', 'ADB', 'Android TV', 'HTML / CSS', 'Windows x64'],
       metrics: [
-        { label: 'Лицензия', value: 'MIT Open Source' },
-        { label: 'Устройства', value: 'HY300 / Magcubic / Wanbo' },
-        { label: 'Платформа', value: 'Windows x64' },
+        { label: 'Лицензия', value: 'MIT' },
+        { label: 'Железо', value: 'HY300 · Magcubic · Wanbo' },
+        { label: 'Сборка', value: 'Windows x64' },
       ],
       repoLabel: 'github.com/asakue/android-projector-optimizer',
       repoUrl: 'https://github.com/asakue/android-projector-optimizer',
       image: projectorImg,
       imageAlt:
-        'Минималистичная панель управления устройствами на мониторе из анодированного алюминия для Android Projector Optimizer',
-      gridSpan: 'wide',
+        'Минималистичная панель управления устройствами для Android Projector Optimizer',
+      layout: 'inverted',
     },
   ] as ProjectItem[],
 
+  labRepos: [
+    {
+      code: 'L-01',
+      name: 'A-simple-nn-in-C-',
+      language: 'C++',
+      year: '2025',
+      note: 'Нейронная сеть с backpropagation на чистом C++ без единой внешней библиотеки',
+      url: 'https://github.com/asakue/A-simple-nn-in-C-',
+    },
+    {
+      code: 'L-02',
+      name: 'QUantum-calc',
+      language: 'C++',
+      year: '2026',
+      note: 'Квантовый калькулятор на одном кубите: гейты Hadamard, Pauli X/Y/Z, повороты Rx/Ry/Rz',
+      url: 'https://github.com/asakue/QUantum-calc',
+    },
+    {
+      code: 'L-03',
+      name: 'conv',
+      language: 'Go',
+      year: '2026',
+      note: 'Быстрая терминальная CLI-утилита для конвертации форматов данных',
+      url: 'https://github.com/asakue/conv',
+    },
+    {
+      code: 'L-04',
+      name: 'Orthodox-calendar',
+      language: 'Kotlin',
+      year: '2026',
+      note: 'Полностью автономный православный календарь под Android с Пасхалией и виджетом',
+      url: 'https://github.com/asakue/Orthodox-calendar',
+    },
+    {
+      code: 'L-05',
+      name: 'pixeltown1989',
+      language: 'JavaScript',
+      year: '2026',
+      note: 'Олдскульный градостроительный симулятор на чистом JS и HTML5 Canvas',
+      url: 'https://github.com/asakue/pixeltown1989',
+    },
+  ] as LabRepoItem[],
+
   principles: [
     {
-      index: '01',
-      title: 'Сначала архитектура и задача, потом обёртка',
+      paragraph: '§ 01',
+      title: 'Сначала смысл и архитектура, потом внешность',
+      marginNote: 'Про форму и содержание',
       description:
-        'Будь то API-шлюз на Go, десктоп-утилита или веб-интерфейс — продукт начинается с чёткого потока данных, ограничений и реального сценария пользователя.',
+        'Никакой градиент не спасёт кривую схему данных и тормозящий API. Работа начинается с честного ответа на вопрос «зачем это нужно пользователю и где узкое место».',
     },
     {
-      index: '02',
-      title: 'Понимать систему до самого низа',
+      paragraph: '§ 02',
+      title: 'Знать, что происходит под капотом',
+      marginNote: 'Про инженерную глубину',
       description:
-        'Пишу не только на уровне фреймворков: реализовывал нейросеть с backpropagation на чистом C++, CLI-инструменты на Go и квантовый симулятор без сторонних библиотек.',
+        'Фреймворки меняются каждые два года, а алгоритмы, память и сети — нет. Поэтому рядом с React и Next.js у меня в репозиториях лежат прокси на Go и нейросеть на голом C++.',
     },
     {
-      index: '03',
-      title: 'Скорость и тактильность — часть функциональности',
+      paragraph: '§ 03',
+      title: 'Скорость — главный признак уважения',
+      marginNote: 'Про миллисекунды',
       description:
-        'Миллисекунды ответа бэкенда и 60 FPS в интерфейсе напрямую определяют, будет ли инструментом приятно пользоваться каждый день.',
+        'Задержка прокси меньше 5 мс и стабильные 60 кадров в браузере говорят о качестве продукта громче любой презентации. Если интерфейс думает дольше человека — он сломан.',
     },
     {
-      index: '04',
-      title: 'Убирать лишнее до релиза',
+      paragraph: '§ 04',
+      title: 'Выбрасывать лишнее до релиза',
+      marginNote: 'Про редактуру',
       description:
-        'Хороший инженерный продукт не прячется за визуальным шумом. Чистая сетка, понятная документация, предсказуемое поведение и открытый исходный код.',
+        'Идеальный инструмент выглядит так, будто из него уже нельзя убрать ни одной кнопки. Никакого визуального мусора, декоративных шкал и бессмысленных попапов.',
     },
   ] as PrincipleItem[],
 
   techSpecs: [
     {
-      category: 'Языки программирования',
+      category: 'Языки',
       items: [
-        { name: 'TypeScript / JavaScript', detail: 'Веб-приложения, интерфейсы, Node.js, десктоп-инструменты' },
-        { name: 'Go / Python', detail: 'Высоконагруженные прокси, CLI-утилиты, FastAPI, ML / CV (YOLOv8, OpenCV)' },
-        { name: 'C / C++ / C# / Rust / Kotlin', detail: 'Системное программирование, алгоритмы с нуля, WinForms, Android' },
+        { name: 'TypeScript / JavaScript', detail: 'Веб-приложения, интерфейсы, Node.js, Electron и десктоп-утилиты' },
+        { name: 'Go / Python', detail: 'Reverse Proxy, CLI-инструменты, FastAPI, компьютерное зрение (YOLOv8, OpenCV)' },
+        { name: 'C / C++ / C# / Rust / Kotlin', detail: 'Алгоритмы с нуля, квантовые и ML-вычисления, WinForms, Android' },
       ],
     },
     {
-      category: 'Frontend и Backend',
+      category: 'Веб и бэкенд',
       items: [
-        { name: 'React / Next.js / Vue / Angular', detail: 'Сложные SPA/SSR-интерфейсы, дашборды, адаптивные сетки' },
-        { name: 'Tailwind CSS / Motion / Lenis', detail: 'Модульные дизайн-системы, плавная физика и типографика' },
-        { name: 'Node.js / Express / FastAPI / Vite', detail: 'API-сервисы, проксирование потоков, оптимизация сборок' },
+        { name: 'React / Next.js / Vue / Angular', detail: 'SPA/SSR-интерфейсы, административные панели, модульные сетки' },
+        { name: 'Tailwind CSS / Motion / Lenis', detail: 'Студийная типографика, пружинная физика, адаптивная вёрстка' },
+        { name: 'Node.js / Express / FastAPI / Vite', detail: 'Стриминг-прокси, API-сервисы, оптимизация сборок' },
       ],
     },
     {
-      category: 'Базы данных и инфраструктура',
+      category: 'Данные и среда',
       items: [
-        { name: 'PostgreSQL / MySQL / MS SQL / Redis', detail: 'Проектирование схем, кеширование L1/L2, Lua-скрипты лимитов' },
-        { name: 'Prisma / Drizzle / Supabase / Firebase', detail: 'Типизированная работа с данными, аутентификация, облачный деплой' },
-        { name: 'Docker / Git / GitHub / Vercel', detail: 'Контейнеризация, релизные процессы, CI и автоматизация' },
+        { name: 'PostgreSQL / MySQL / MS SQL / Redis', detail: 'Схемы БД, L1/L2 кеширование, Lua-скрипты рейт-лимитов' },
+        { name: 'Prisma / Drizzle / Supabase / Firebase', detail: 'Типизированные запросы, авторизация, быстрый продакшен' },
+        { name: 'Docker / Git / GitHub Actions / Vercel', detail: 'Контейнеризация, автодеплой, CI-пайплайны' },
       ],
     },
     {
-      category: 'Образование и бэкграунд',
+      category: 'Образование',
       items: [
-        { name: 'ДГТУ (2024 — н.в.)', detail: 'Информационные технологии, Ростов-на-Дону' },
-        { name: 'ДГТУ (2022 — 2024)', detail: 'Программное обеспечение вычислительной техники и автоматизированных систем' },
-        { name: 'ДонНТУ (2021) · Mimo GmbH (2022–2024)', detail: 'Полный курс C/C++, сертификации Full-Stack и Python Developer' },
+        { name: 'ДГТУ · 2024 — н.в.', detail: 'Информационные технологии, Ростов-на-Дону' },
+        { name: 'ДГТУ · 2022 — 2024', detail: 'Программное обеспечение вычислительной техники и автоматизированных систем' },
+        { name: 'ДонНТУ (2021) · Mimo GmbH', detail: 'Полный курс C/C++, сертификации Full-Stack и Python Developer' },
       ],
     },
   ] as TechSpecRow[],

@@ -10,8 +10,8 @@ export const SWISS_EASE = [0.16, 1, 0.3, 1] as const;
 
 export const TACTILE_SPRING = {
   type: 'spring' as const,
-  stiffness: 420,
-  damping: 30,
+  stiffness: 440,
+  damping: 32,
   mass: 0.7,
 };
 
@@ -35,15 +35,15 @@ export function MaskedLineReveal({
   }
 
   return (
-    <span className={`block overflow-hidden pb-[0.06em] -mb-[0.06em] ${className}`}>
+    <span className={`block overflow-hidden pt-[0.08em] -mt-[0.08em] pb-[0.14em] -mb-[0.14em] ${className}`}>
       <motion.span
         className="block will-change-transform"
         initial={{ y: '108%', opacity: 0.001 }}
         animate={immediate ? { y: '0%', opacity: 1 } : undefined}
         whileInView={!immediate ? { y: '0%', opacity: 1 } : undefined}
-        viewport={{ once: true, amount: 0.25 }}
+        viewport={{ once: true, amount: 0.2 }}
         transition={{
-          duration: 0.72,
+          duration: 0.68,
           delay,
           ease: SWISS_EASE,
         }}
@@ -76,11 +76,11 @@ export function FadeInBlock({
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y: 14 }}
+      initial={{ opacity: 0, y: 12 }}
       animate={immediate ? { opacity: 1, y: 0 } : undefined}
       whileInView={!immediate ? { opacity: 1, y: 0 } : undefined}
       viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.55, delay, ease: SWISS_EASE }}
+      transition={{ duration: 0.5, delay, ease: SWISS_EASE }}
     >
       {children}
     </motion.div>
@@ -119,7 +119,7 @@ export function ParallaxMedia({
   return (
     <div
       ref={containerRef}
-      className={`relative overflow-hidden bg-[#EAEAE6] dark:bg-[#1D1D20] ${aspectClass} ${className}`}
+      className={`relative overflow-hidden bg-[#E9E7E0] dark:bg-[#19191C] ${aspectClass} ${className}`}
     >
       {!imgError ? (
         <motion.img
@@ -132,11 +132,11 @@ export function ParallaxMedia({
           className="h-full w-full object-cover will-change-transform transition-transform duration-500 ease-out group-hover:scale-[1.03]"
         />
       ) : (
-        <div className="flex h-full w-full flex-col justify-between p-6 text-[#111111] dark:text-[#F5F5F3]">
-          <span className="font-mono text-xs tracking-wider text-[#FF4D00] tabular-nums">
+        <div className="flex h-full w-full flex-col justify-between p-6 text-[#0A0A0A] dark:text-[#F4F3EF]">
+          <span className="font-mono text-xs tracking-wider text-[#E63329] tabular-nums">
             {fallbackIndex}
           </span>
-          <span className="text-lg font-semibold tracking-tight">
+          <span className="text-lg font-bold tracking-tight">
             {fallbackTitle}
           </span>
         </div>

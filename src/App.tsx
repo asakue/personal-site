@@ -30,7 +30,6 @@ export default function App() {
   const toastTimerRef = useRef<number | null>(null);
   const lenisRef = useRef<Lenis | null>(null);
 
-  // Sync theme with <html class="dark"> and localStorage
   useEffect(() => {
     const root = document.documentElement;
     if (theme === 'dark') {
@@ -45,7 +44,6 @@ export default function App() {
     }
   }, [theme]);
 
-  // Initialize Lenis smooth inertial scrolling (disabled under prefers-reduced-motion)
   useEffect(() => {
     const reducedMotionQuery = window.matchMedia(
       '(prefers-reduced-motion: reduce)'
@@ -76,7 +74,6 @@ export default function App() {
     };
   }, []);
 
-  // Pause Lenis scroll while project datasheet modal is open
   useEffect(() => {
     const lenis = lenisRef.current;
     if (!lenis) return;
@@ -102,7 +99,7 @@ export default function App() {
     if (!el) return;
 
     if (lenis) {
-      lenis.scrollTo(el as HTMLElement, { offset: -64, duration: 1.05 });
+      lenis.scrollTo(el as HTMLElement, { offset: -60, duration: 1.05 });
     } else {
       el.scrollIntoView({ behavior: 'smooth' });
     }
@@ -147,9 +144,7 @@ export default function App() {
         }
       }
 
-      showToast(
-        copied ? `Скопировано · ${value}` : `${label}: ${value}`
-      );
+      showToast(copied ? `Скопировано · ${value}` : `${label}: ${value}`);
     },
     [showToast]
   );
@@ -164,13 +159,13 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen bg-[#F5F5F3] text-[#111111] transition-colors duration-200 dark:bg-[#0E0E10] dark:text-[#F5F5F3]">
-        {/* Subtle 12-column Swiss architectural guide lines on wide desktop */}
+      <div className="relative min-h-screen bg-[#F7F6F2] text-[#0A0A0A] transition-colors duration-200 dark:bg-[#0B0B0C] dark:text-[#F4F3EF]">
+        {/* Subtle 12-column editorial studio guide lines on wide desktop */}
         <div
           aria-hidden="true"
-          className="pointer-events-none fixed inset-y-0 left-1/2 z-0 hidden w-full max-w-[1440px] -translate-x-1/2 px-12 opacity-45 xl:block"
+          className="pointer-events-none fixed inset-y-0 left-1/2 z-0 hidden w-full max-w-[1440px] -translate-x-1/2 px-10 opacity-35 xl:block"
         >
-          <div className="swiss-guides h-full w-full border-r border-black/8 dark:border-white/8" />
+          <div className="studio-guides h-full w-full border-r border-black/15 dark:border-white/15" />
         </div>
 
         <div className="relative z-10">

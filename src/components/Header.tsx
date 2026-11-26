@@ -1,5 +1,11 @@
 import { useEffect, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+} from 'motion/react';
 import { Menu, X } from 'lucide-react';
 import { PROFILE } from '../data/profile';
 import { SpringArrow, TACTILE_SPRING } from './MotionPrimitives';
@@ -41,6 +47,12 @@ export function Header({ theme, onToggleTheme, onNavigate }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const timeStr = useLocalClock(PROFILE.identity.timezone);
   const prefersReducedMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 240,
+    damping: 32,
+    restDelta: 0.001,
+  });
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
@@ -49,36 +61,45 @@ export function Header({ theme, onToggleTheme, onNavigate }: HeaderProps) {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-black/8 bg-[#F5F5F3]/92 backdrop-blur-md transition-colors duration-200 dark:border-white/8 dark:bg-[#0E0E10]/92">
-      <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-12">
-        {/* Zone 1: Brand mark + Live availability status on wide desktop */}
-        <div className="flex items-center gap-6 shrink-0">
+    <header className="sticky top-0 z-40 border-b border-black/15 bg-[#F7F6F2]/95 backdrop-blur-md transition-colors duration-200 dark:border-white/15 dark:bg-[#0B0B0C]/95">
+      {!prefersReducedMotion && (
+        <motion.div
+          aria-hidden="true"
+          style={{ scaleX }}
+          className="pointer-events-none absolute right-0 bottom-[-1px] left-0 h-[2px] origin-left bg-[#E63329]"
+        />
+      )}
+      <div className="mx-auto flex h-15 max-w-[1440px] items-center justify-between gap-6 px-5 sm:px-8 lg:px-10">
+        {/* Zone 1: Studio Wordmark Stamp + Live Coordinates/Clock */}
+        <div className="flex items-center gap-5 shrink-0">
           <a
             href="#top"
             onClick={(e) => handleLinkClick(e, '#top')}
-            className="group inline-flex items-center gap-1.5 text-[17px] font-bold tracking-[-0.03em] text-[#111111] whitespace-nowrap shrink-0 dark:text-[#F5F5F3]"
+            className="group inline-flex items-baseline gap-0.5 text-[20px] font-extrabold tracking-[-0.05em] text-[#0A0A0A] whitespace-nowrap shrink-0 dark:text-[#F4F3EF]"
           >
             <span>{PROFILE.identity.handle}</span>
             <span
-              className="inline-block h-1.5 w-1.5 bg-[#FF4D00] transition-transform duration-200 group-hover:scale-125"
+              className="inline-block text-[#E63329] transition-transform duration-200 group-hover:scale-125"
               aria-hidden="true"
-            />
+            >
+              .
+            </span>
           </a>
 
           <div
-            className="hidden xl:flex items-center gap-2.5 border-l border-black/10 pl-6 font-mono text-[11px] uppercase tracking-[0.06em] text-[#6E6E73] dark:border-white/10 dark:text-[#8E8E93]"
+            className="hidden xl:flex items-center gap-2.5 border-l border-black/15 pl-5 font-mono text-[11px] uppercase tracking-[0.06em] text-[#5C5C60] dark:border-white/15 dark:text-[#9A9A9F]"
             aria-label={`Статус: ${PROFILE.identity.statusText}, локальное время ${timeStr}`}
           >
             <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
               {!prefersReducedMotion && (
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#FF4D00] opacity-60" />
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#E63329] opacity-55" />
               )}
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#FF4D00]" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#E63329]" />
             </span>
-            <span className="text-[#111111] dark:text-[#F5F5F3] whitespace-nowrap">
+            <span className="font-medium text-[#0A0A0A] dark:text-[#F4F3EF] whitespace-nowrap">
               {PROFILE.identity.statusText}
             </span>
-            <span aria-hidden="true" className="opacity-40">
+            <span aria-hidden="true" className="opacity-35">
               /
             </span>
             <span className="tabular-nums whitespace-nowrap">
@@ -87,31 +108,39 @@ export function Header({ theme, onToggleTheme, onNavigate }: HeaderProps) {
           </div>
         </div>
 
-        {/* Zone 2: Clean single-line navigation */}
+        {/* Zone 2: Numbered Editorial Navigation */}
         <nav
           aria-label="Основная навигация"
-          className="hidden md:flex items-center gap-7 lg:gap-9"
+          className="hidden md:flex items-center gap-7 lg:gap-8"
         >
           {PROFILE.nav.map((item) => (
             <a
               key={item.href}
               href={item.href}
               onClick={(e) => handleLinkClick(e, item.href)}
-              className="relative py-1 text-[14px] font-medium text-[#6E6E73] transition-colors duration-150 hover:text-[#111111] whitespace-nowrap shrink-0 after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-[#FF4D00] after:transition-transform after:duration-200 hover:after:scale-x-100 dark:text-[#8E8E93] dark:hover:text-[#F5F5F3]"
+              className="group relative inline-flex items-baseline gap-1.5 py-1 text-[13px] font-semibold tracking-[-0.01em] text-[#5C5C60] transition-colors duration-150 hover:text-[#0A0A0A] whitespace-nowrap shrink-0 after:absolute after:bottom-0 after:left-0 after:h-[1.5px] after:w-full after:origin-left after:scale-x-0 after:bg-[#E63329] after:transition-transform after:duration-200 hover:after:scale-x-100 dark:text-[#9A9A9F] dark:hover:text-[#F4F3EF]"
             >
-              {item.label}
+              <span className="font-mono text-[10px] text-[#E63329] tabular-nums">
+                {item.index}
+              </span>
+              <span>{item.label}</span>
             </a>
           ))}
         </nav>
 
-        {/* Zone 3: Tactile LIGHT / DARK switch + Quick contact CTA */}
-        <div className="flex items-center gap-3 shrink-0">
+        {/* Zone 3: Tactile ДЕНЬ / НОЧЬ Toggle + Studio Action */}
+        <div className="flex items-center gap-2.5 shrink-0">
           <div
             role="group"
             aria-label="Переключатель темы"
-            className="relative inline-flex items-center border border-black/10 bg-white p-0.5 dark:border-white/10 dark:bg-[#161618]"
+            className="relative inline-flex items-center border border-black/20 bg-white p-0.5 dark:border-white/20 dark:bg-[#141416]"
           >
-            {(['light', 'dark'] as const).map((mode) => {
+            {(
+              [
+                { mode: 'light', label: 'ДЕНЬ' },
+                { mode: 'dark', label: 'НОЧЬ' },
+              ] as const
+            ).map(({ mode, label }) => {
               const active = theme === mode;
               return (
                 <button
@@ -119,20 +148,20 @@ export function Header({ theme, onToggleTheme, onNavigate }: HeaderProps) {
                   type="button"
                   onClick={() => onToggleTheme(mode)}
                   aria-pressed={active}
-                  className={`relative z-10 px-2.5 py-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.08em] transition-colors duration-150 whitespace-nowrap shrink-0 ${
+                  className={`relative z-10 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.07em] transition-colors duration-150 whitespace-nowrap shrink-0 ${
                     active
-                      ? 'text-[#F5F5F3] dark:text-[#111111]'
-                      : 'text-[#6E6E73] hover:text-[#111111] dark:text-[#8E8E93] dark:hover:text-[#F5F5F3]'
+                      ? 'text-[#F7F6F2] dark:text-[#0A0A0A]'
+                      : 'text-[#5C5C60] hover:text-[#0A0A0A] dark:text-[#9A9A9F] dark:hover:text-[#F4F3EF]'
                   }`}
                 >
                   {active && (
                     <motion.span
-                      layoutId="theme-toggle-thumb"
+                      layoutId="studio-theme-thumb"
                       transition={TACTILE_SPRING}
-                      className="absolute inset-0 -z-10 bg-[#111111] dark:bg-[#F5F5F3]"
+                      className="absolute inset-0 -z-10 bg-[#0A0A0A] dark:bg-[#F4F3EF]"
                     />
                   )}
-                  {mode === 'light' ? 'LIGHT' : 'DARK'}
+                  {label}
                 </button>
               );
             })}
@@ -141,9 +170,9 @@ export function Header({ theme, onToggleTheme, onNavigate }: HeaderProps) {
           <a
             href="#contacts"
             onClick={(e) => handleLinkClick(e, '#contacts')}
-            className="group hidden sm:inline-flex items-center gap-1.5 border border-[#111111] bg-[#111111] px-3.5 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#F5F5F3] transition-colors duration-150 hover:border-[#FF4D00] hover:bg-[#FF4D00] hover:text-white whitespace-nowrap shrink-0 dark:border-[#F5F5F3] dark:bg-[#F5F5F3] dark:text-[#111111] dark:hover:border-[#FF4D00] dark:hover:bg-[#FF4D00] dark:hover:text-white"
+            className="group hidden sm:inline-flex items-center gap-1.5 border border-[#0A0A0A] bg-[#0A0A0A] px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#F7F6F2] transition-colors duration-150 hover:border-[#E63329] hover:bg-[#E63329] hover:text-white whitespace-nowrap shrink-0 dark:border-[#F4F3EF] dark:bg-[#F4F3EF] dark:text-[#0A0A0A] dark:hover:border-[#E63329] dark:hover:bg-[#E63329] dark:hover:text-white"
           >
-            <span>Связаться</span>
+            <span>Написать</span>
             <SpringArrow />
           </a>
 
@@ -152,14 +181,14 @@ export function Header({ theme, onToggleTheme, onNavigate }: HeaderProps) {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? 'Закрыть меню' : 'Открыть меню'}
-            className="inline-flex h-10 w-10 items-center justify-center border border-black/10 bg-white text-[#111111] md:hidden dark:border-white/10 dark:bg-[#161618] dark:text-[#F5F5F3]"
+            className="inline-flex h-9 w-9 items-center justify-center border border-black/20 bg-white text-[#0A0A0A] md:hidden dark:border-white/20 dark:bg-[#141416] dark:text-[#F4F3EF]"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Navigation Drawer */}
+      {/* Mobile Drawer */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.nav
@@ -167,20 +196,20 @@ export function Header({ theme, onToggleTheme, onNavigate }: HeaderProps) {
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.18 }}
-            className="border-t border-black/8 bg-[#F5F5F3] px-5 py-4 md:hidden dark:border-white/8 dark:bg-[#0E0E10]"
+            transition={{ duration: 0.16 }}
+            className="border-t border-black/15 bg-[#F7F6F2] px-5 py-4 md:hidden dark:border-white/15 dark:bg-[#0B0B0C]"
           >
-            <div className="flex flex-col divide-y divide-black/8 dark:divide-white/8">
-              {PROFILE.nav.map((item, idx) => (
+            <div className="flex flex-col divide-y divide-black/12 dark:divide-white/12">
+              {PROFILE.nav.map((item) => (
                 <a
                   key={item.href}
                   href={item.href}
                   onClick={(e) => handleLinkClick(e, item.href)}
-                  className="flex items-center justify-between py-3.5 text-base font-medium text-[#111111] dark:text-[#F5F5F3]"
+                  className="flex items-center justify-between py-3.5 text-base font-bold tracking-[-0.02em] text-[#0A0A0A] dark:text-[#F4F3EF]"
                 >
                   <span>{item.label}</span>
-                  <span className="font-mono text-xs text-[#6E6E73] tabular-nums dark:text-[#8E8E93]">
-                    0{idx + 1}
+                  <span className="font-mono text-xs text-[#E63329] tabular-nums">
+                    {item.index}
                   </span>
                 </a>
               ))}

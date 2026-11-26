@@ -1,98 +1,81 @@
-import { useReducedMotion } from 'motion/react';
 import { PROFILE } from '../data/profile';
-import { useLocalClock } from './Header';
-import { FadeInBlock, MaskedLineReveal, SpringArrow } from './MotionPrimitives';
+import {
+  FadeInBlock,
+  MaskedLineReveal,
+  SpringArrow,
+} from './MotionPrimitives';
 
 interface HeroProps {
   onNavigate: (target: string) => void;
 }
 
 export function Hero({ onNavigate }: HeroProps) {
-  const timeStr = useLocalClock(PROFILE.identity.timezone);
-  const prefersReducedMotion = useReducedMotion();
+  const copy = PROFILE.hero;
 
   return (
     <section
       id="top"
-      className="relative border-b border-black/8 dark:border-white/8"
+      className="relative border-b border-black/15 dark:border-white/15"
     >
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        {/* Compact live availability strip for mobile/laptop (shown in header on xl+) */}
-        <div className="flex items-center justify-between border-b border-black/8 py-3.5 font-mono text-[11px] uppercase tracking-[0.06em] text-[#6E6E73] xl:hidden dark:border-white/8 dark:text-[#8E8E93]">
-          <div className="flex items-center gap-2">
-            <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
-              {!prefersReducedMotion && (
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#FF4D00] opacity-60" />
-              )}
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#FF4D00]" />
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
+        {/* Full-Width Avant-Garde Poster Stage (No top masthead bar, No marquee) */}
+        <div className="py-12 sm:py-16 lg:py-22">
+          {/* Ironic Crossed-Out Web Cliché Kicker */}
+          <div className="mb-8 flex flex-wrap items-baseline gap-x-4 gap-y-1.5 font-mono text-xs sm:text-[13px]">
+            <span className="text-[#78787D] line-through decoration-[#E63329] decoration-2 dark:text-[#7E7E85]">
+              {copy.clicheCrossed}
             </span>
-            <span className="text-[#111111] dark:text-[#F5F5F3]">
-              {PROFILE.identity.statusText}
+            <span aria-hidden="true" className="font-bold text-[#E63329]">
+              →
+            </span>
+            <span className="font-semibold uppercase tracking-[0.05em] text-[#0A0A0A] dark:text-[#F4F3EF]">
+              {copy.clicheReplacement}
             </span>
           </div>
-          <span className="tabular-nums">
-            {timeStr} {PROFILE.identity.timezoneLabel}
-          </span>
-        </div>
 
-        {/* Main Hero Typography Stage */}
-        <div className="grid grid-cols-1 gap-y-10 pb-14 pt-12 sm:pb-20 sm:pt-20 lg:grid-cols-12 lg:gap-x-8 lg:pb-24 lg:pt-24">
-          {/* Index Meta Rail */}
-          <div className="flex items-center justify-between lg:col-span-12">
-            <span className="font-mono text-xs uppercase tracking-[0.08em] text-[#6E6E73] dark:text-[#8E8E93]">
-              {PROFILE.identity.name} · {PROFILE.identity.role}
-            </span>
-            <a
-              href={PROFILE.identity.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group hidden sm:inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.08em] text-[#6E6E73] transition-colors hover:text-[#FF4D00] dark:text-[#8E8E93] dark:hover:text-[#FF4D00]"
+          {/* Monumental Edge-to-Edge Asymmetric Poster Headline */}
+          <h1 className="studio-headline text-[clamp(3.1rem,9.1vw,9.2rem)] font-extrabold text-[#0A0A0A] dark:text-[#F4F3EF]">
+            <MaskedLineReveal immediate>{copy.line1Prefix}</MaskedLineReveal>
+            <MaskedLineReveal
+              immediate
+              delay={0.07}
+              className="md:pl-[10%] lg:pl-[16%]"
             >
-              <span>github.com/{PROFILE.identity.handle}</span>
-              <SpringArrow />
-            </a>
-          </div>
+              <span>{copy.line2Prefix}</span>
+              <em className="font-editorial font-semibold italic tracking-[-0.02em] text-[#E63329] underline decoration-[#E63329]/45 decoration-[3px] underline-offset-[6px]">
+                {copy.line2Italic}
+              </em>
+              <span>{copy.line2Suffix}</span>
+            </MaskedLineReveal>
+            <MaskedLineReveal
+              immediate
+              delay={0.14}
+              className="text-[#5C5C60] dark:text-[#8E8E93]"
+            >
+              {copy.line3}
+            </MaskedLineReveal>
+          </h1>
 
-          {/* Massive Neo-Grotesque Manifesto (80%+ width) */}
-          <div className="lg:col-span-11">
-            <h1 className="text-[clamp(2.35rem,6.3vw,5.75rem)] font-bold leading-[0.95] tracking-[-0.04em] text-[#111111] [text-wrap:balance] dark:text-[#F5F5F3]">
-              {PROFILE.hero.manifestoLines.map((line, index) => (
-                <MaskedLineReveal
-                  key={line}
-                  immediate
-                  delay={index * 0.08}
-                  className={
-                    index === PROFILE.hero.manifestoLines.length - 1
-                      ? 'text-[#6E6E73] dark:text-[#8E8E93]'
-                      : ''
-                  }
-                >
-                  {line}
-                </MaskedLineReveal>
-              ))}
-            </h1>
-          </div>
-
-          {/* Lead Copy & Direct Actions */}
+          {/* Asymmetric Lead & Direct Studio Actions */}
           <FadeInBlock
             immediate
-            delay={0.24}
-            className="grid grid-cols-1 gap-8 pt-2 lg:col-span-12 lg:grid-cols-12 lg:items-end"
+            delay={0.2}
+            className="mt-10 grid grid-cols-1 gap-8 border-t border-black/15 pt-8 lg:grid-cols-12 lg:items-end dark:border-white/15"
           >
-            <p className="max-w-[58ch] text-base leading-[1.6] text-[#6E6E73] sm:text-[18px] lg:col-span-7 dark:text-[#8E8E93]">
-              {PROFILE.hero.subtitle}
+            <p className="max-w-[58ch] text-base leading-[1.6] text-[#3A3A3D] sm:text-[19px] lg:col-span-7 dark:text-[#C5C5CA]">
+              {copy.subtitle}
             </p>
 
-            <div className="flex flex-wrap items-center gap-4 lg:col-span-5 lg:justify-end">
+            <div className="flex flex-wrap items-center gap-3.5 lg:col-span-5 lg:justify-end">
               <button
                 type="button"
                 onClick={() => onNavigate('#projects')}
-                className="group inline-flex items-center gap-2.5 border border-[#111111] bg-[#111111] px-5 py-3 font-mono text-xs font-medium uppercase tracking-[0.07em] text-[#F5F5F3] transition-colors duration-150 hover:border-[#FF4D00] hover:bg-[#FF4D00] hover:text-white whitespace-nowrap dark:border-[#F5F5F3] dark:bg-[#F5F5F3] dark:text-[#111111] dark:hover:border-[#FF4D00] dark:hover:bg-[#FF4D00] dark:hover:text-white"
+                className="group inline-flex items-center gap-2.5 border border-[#0A0A0A] bg-[#0A0A0A] px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#F7F6F2] transition-colors duration-150 hover:border-[#E63329] hover:bg-[#E63329] hover:text-white whitespace-nowrap dark:border-[#F4F3EF] dark:bg-[#F4F3EF] dark:text-[#0A0A0A] dark:hover:border-[#E63329] dark:hover:bg-[#E63329] dark:hover:text-white"
               >
-                <span>Избранные проекты</span>
+                <span>Смотреть 04 работы</span>
                 <span
                   aria-hidden="true"
-                  className="inline-block transition-transform duration-200 group-hover:translate-y-0.5"
+                  className="inline-block transition-transform duration-150 group-hover:translate-y-0.5"
                 >
                   ↓
                 </span>
@@ -102,41 +85,45 @@ export function Hero({ onNavigate }: HeroProps) {
                 href={PROFILE.identity.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 border border-black/15 bg-white px-5 py-3 font-mono text-xs font-medium uppercase tracking-[0.07em] text-[#111111] transition-colors duration-150 hover:border-[#111111] whitespace-nowrap dark:border-white/15 dark:bg-[#161618] dark:text-[#F5F5F3] dark:hover:border-[#F5F5F3]"
+                className="group inline-flex items-center gap-2 border border-black/25 bg-white px-5 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#0A0A0A] transition-colors duration-150 hover:border-[#E63329] hover:text-[#E63329] whitespace-nowrap dark:border-white/25 dark:bg-[#141416] dark:text-[#F4F3EF] dark:hover:border-[#E63329] dark:hover:text-[#E63329]"
               >
-                <span>GitHub профиль</span>
+                <span>github.com/{PROFILE.identity.handle}</span>
                 <SpringArrow />
               </a>
             </div>
           </FadeInBlock>
         </div>
 
-        {/* Bottom First-Screen 3 Dry Facts Strip */}
+        {/* Rebellious Asymmetric Bottom Strip: Solid Crimson Manifesto Tile + 3 Crisp Facts */}
         <FadeInBlock
           immediate
-          delay={0.32}
-          className="grid grid-cols-1 border-t border-black/8 md:grid-cols-3 md:divide-x md:divide-black/8 dark:border-white/8 dark:md:divide-white/8"
+          delay={0.26}
+          className="grid grid-cols-1 border-t border-black/15 lg:grid-cols-12 dark:border-white/15"
         >
-          {PROFILE.hero.facts.map((fact, idx) => (
-            <div
-              key={fact.label}
-              className={`py-5 sm:py-6 ${
-                idx === 0
-                  ? 'md:pr-8'
-                  : idx === 1
-                    ? 'border-t border-black/8 md:border-t-0 md:px-8 dark:border-white/8'
-                    : 'border-t border-black/8 md:border-t-0 md:pl-8 dark:border-white/8'
-              }`}
-            >
-              <div className="mb-1.5 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-[#6E6E73] dark:text-[#8E8E93]">
-                <span className="text-[#FF4D00] tabular-nums">0{idx + 1}</span>
-                <span>{fact.label}</span>
-              </div>
-              <p className="text-[15px] font-medium leading-[1.45] text-[#111111] dark:text-[#F5F5F3]">
-                {fact.value}
-              </p>
+          {/* Solid Crimson Studio Punch Block */}
+          <div className="flex flex-col justify-between bg-[#E63329] p-6 text-white lg:col-span-4 lg:p-7">
+            <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-white/80">
+              {copy.crimsonTag}
             </div>
-          ))}
+            <p className="studio-subhead mt-3 text-xl font-extrabold text-white sm:text-2xl">
+              {copy.crimsonStatement}
+            </p>
+          </div>
+
+          {/* 3 Dry Engineering Facts */}
+          <div className="grid grid-cols-1 divide-y divide-black/15 md:grid-cols-3 md:divide-x md:divide-y-0 lg:col-span-8 dark:divide-white/15">
+            {PROFILE.hero.facts.map((fact, idx) => (
+              <div key={fact.label} className="flex flex-col justify-between p-6">
+                <div className="mb-2 flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.09em] text-[#5C5C60] dark:text-[#9A9A9F]">
+                  <span className="text-[#E63329] tabular-nums">0{idx + 1}</span>
+                  <span>{fact.label}</span>
+                </div>
+                <p className="text-[14.5px] font-semibold leading-[1.45] text-[#0A0A0A] dark:text-[#F4F3EF]">
+                  {fact.value}
+                </p>
+              </div>
+            ))}
+          </div>
         </FadeInBlock>
       </div>
     </section>

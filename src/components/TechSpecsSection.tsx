@@ -5,48 +5,44 @@ export function TechSpecsSection() {
   return (
     <section
       id="specs"
-      className="border-b border-black/8 py-20 sm:py-28 lg:py-32 dark:border-white/8"
+      className="py-20 sm:py-28 lg:py-32"
     >
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
         {/* Section Header */}
-        <div className="mb-12 grid grid-cols-1 gap-6 border-b border-black/8 pb-8 sm:mb-16 lg:grid-cols-12 lg:items-end dark:border-white/8">
-          <div className="lg:col-span-7">
-            <div className="mb-3 font-mono text-xs uppercase tracking-[0.08em] text-[#6E6E73] dark:text-[#8E8E93]">
-              <span className="text-[#FF4D00] tabular-nums">03</span> / Tech Specs
-            </div>
-            <h2 className="text-[clamp(2rem,4vw,3.5rem)] font-bold leading-[0.98] tracking-[-0.04em] text-[#111111] dark:text-[#F5F5F3]">
-              <MaskedLineReveal>Стек и спецификации</MaskedLineReveal>
-            </h2>
+        <div className="mb-12 border-t-2 border-[#0A0A0A] pt-6 border-b border-b-black/15 pb-8 sm:mb-16 dark:border-t-[#F4F3EF] dark:border-b-white/15">
+          <div className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.09em] text-[#5C5C60] dark:text-[#9A9A9F]">
+            <span className="text-[#E63329] tabular-nums">03</span> / Спецификация изделия
           </div>
-
-          <p className="max-w-[44ch] text-sm leading-[1.6] text-[#6E6E73] lg:col-span-5 lg:justify-self-end dark:text-[#8E8E93]">
-            Без шкал прогресса и искусственных процентов — только рабочие
-            технологии, инструменты и зоны ответственности.
-          </p>
+          <h2 className="studio-section-title text-[clamp(2.4rem,5.4vw,4.9rem)] font-extrabold text-[#0A0A0A] dark:text-[#F4F3EF]">
+            <MaskedLineReveal>
+              Стек, среда и{' '}
+              <em className="font-editorial font-semibold italic tracking-[-0.02em] text-[#E63329]">
+                база
+              </em>
+            </MaskedLineReveal>
+          </h2>
         </div>
 
-        {/* Apple-style Two-Column Tech Specs Table */}
-        <div className="divide-y divide-black/8 border-b border-black/8 dark:divide-white/8 dark:border-white/8">
+        {/* Technical Blueprint Two-Column Table */}
+        <div className="divide-y divide-black/12 border-b border-black/12 dark:divide-white/12 dark:border-white/12">
           {PROFILE.techSpecs.map((row, rowIdx) => (
             <FadeInBlock
               key={row.category}
               delay={rowIdx * 0.05}
               className="grid grid-cols-1 gap-6 py-8 sm:py-10 lg:grid-cols-12 lg:gap-8"
             >
-              {/* Left Column: Specification Category */}
               <div className="lg:col-span-4">
                 <div className="flex items-baseline gap-3">
-                  <span className="font-mono text-xs text-[#FF4D00] tabular-nums">
+                  <span className="font-mono text-xs font-semibold text-[#E63329] tabular-nums">
                     0{rowIdx + 1}
                   </span>
-                  <h3 className="text-lg font-bold tracking-[-0.02em] text-[#111111] sm:text-xl dark:text-[#F5F5F3]">
+                  <h3 className="studio-subhead text-2xl font-extrabold text-[#0A0A0A] sm:text-[26px] dark:text-[#F4F3EF]">
                     {row.category}
                   </h3>
                 </div>
               </div>
 
-              {/* Right Column: Structured Specification Entries */}
-              <div className="divide-y divide-black/6 lg:col-span-8 dark:divide-white/6">
+              <div className="divide-y divide-black/10 lg:col-span-8 dark:divide-white/10">
                 {row.items.map((spec, itemIdx) => (
                   <div
                     key={spec.name}
@@ -54,11 +50,11 @@ export function TechSpecsSection() {
                       itemIdx === 0 ? 'pb-4' : 'py-4'
                     } ${itemIdx === row.items.length - 1 ? 'pb-0' : ''}`}
                   >
-                    <div className="font-mono text-[13px] font-medium text-[#111111] sm:col-span-5 dark:text-[#F5F5F3]">
+                    <div className="font-mono text-[13px] font-semibold text-[#0A0A0A] sm:col-span-5 dark:text-[#F4F3EF]">
                       {spec.name}
                     </div>
                     {spec.detail && (
-                      <div className="text-sm leading-[1.55] text-[#6E6E73] sm:col-span-7 dark:text-[#8E8E93]">
+                      <div className="text-sm leading-[1.55] text-[#5C5C60] sm:col-span-7 dark:text-[#9A9A9F]">
                         {spec.detail}
                       </div>
                     )}

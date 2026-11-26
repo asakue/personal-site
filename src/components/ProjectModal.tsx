@@ -43,7 +43,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={onClose}
-            className="fixed inset-0 bg-[#0E0E10]/70 backdrop-blur-xs"
+            className="fixed inset-0 bg-[#0A0A0A]/75 backdrop-blur-xs"
           />
 
           {/* Modal Datasheet Surface */}
@@ -64,19 +64,19 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 : { opacity: 0, y: 12, scale: 0.99 }
             }
             transition={{ duration: 0.28, ease: SWISS_EASE }}
-            className="relative z-10 max-h-[90vh] w-full max-w-4xl overflow-y-auto border border-black/15 bg-[#F5F5F3] text-[#111111] shadow-2xl dark:border-white/15 dark:bg-[#161618] dark:text-[#F5F5F3]"
+            className="relative z-10 max-h-[90vh] w-full max-w-4xl overflow-y-auto border border-black/20 bg-[#F7F6F2] text-[#0A0A0A] shadow-2xl dark:border-white/20 dark:bg-[#121214] dark:text-[#F4F3EF]"
           >
             {/* Top Technical Header */}
-            <div className="sticky top-0 z-20 flex items-center justify-between border-b border-black/10 bg-[#F5F5F3]/95 px-6 py-4 backdrop-blur-md dark:border-white/10 dark:bg-[#161618]/95">
+            <div className="sticky top-0 z-20 flex items-center justify-between border-b border-black/15 bg-[#F7F6F2]/95 px-6 py-4 backdrop-blur-md dark:border-white/15 dark:bg-[#121214]/95">
               <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.08em] tabular-nums">
-                <span className="font-semibold text-[#FF4D00]">
-                  {project.index} / {project.total}
+                <span className="font-semibold text-[#E63329]">
+                  № {project.index} / {project.total}
                 </span>
                 <span aria-hidden="true" className="opacity-35">
                   ·
                 </span>
-                <span className="text-[#6E6E73] dark:text-[#8E8E93]">
-                  Технический паспорт
+                <span className="text-[#5C5C60] dark:text-[#9A9A9F]">
+                  Паспорт работы
                 </span>
               </div>
 
@@ -84,14 +84,14 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 type="button"
                 onClick={onClose}
                 aria-label="Закрыть паспорт проекта"
-                className="inline-flex h-9 w-9 items-center justify-center border border-black/12 bg-white text-[#111111] transition-colors hover:border-[#FF4D00] hover:bg-[#FF4D00] hover:text-white dark:border-white/12 dark:bg-[#0E0E10] dark:text-[#F5F5F3] dark:hover:border-[#FF4D00] dark:hover:bg-[#FF4D00]"
+                className="inline-flex h-9 w-9 items-center justify-center border border-black/20 bg-white text-[#0A0A0A] transition-colors hover:border-[#E63329] hover:bg-[#E63329] hover:text-white dark:border-white/20 dark:bg-[#0B0B0C] dark:text-[#F4F3EF] dark:hover:border-[#E63329] dark:hover:bg-[#E63329]"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
             {/* High-Resolution Preview */}
-            <div className="border-b border-black/10 bg-[#EAEAE6] dark:border-white/10 dark:bg-[#0E0E10]">
+            <div className="border-b border-black/15 bg-[#E9E7E0] dark:border-white/15 dark:bg-[#0B0B0C]">
               <img
                 src={project.image}
                 alt={project.imageAlt}
@@ -102,20 +102,23 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
             {/* Datasheet Content */}
             <div className="p-6 sm:p-8 lg:p-10">
-              <div className="mb-8 flex flex-col gap-3 border-b border-black/10 pb-8 sm:flex-row sm:items-end sm:justify-between dark:border-white/10">
+              <div className="mb-8 flex flex-col gap-3 border-b border-black/15 pb-8 sm:flex-row sm:items-end sm:justify-between dark:border-white/15">
                 <div>
-                  <div className="mb-2 font-mono text-xs uppercase tracking-[0.06em] text-[#6E6E73] dark:text-[#8E8E93]">
+                  <div className="mb-2 font-mono text-xs uppercase tracking-[0.06em] text-[#5C5C60] dark:text-[#9A9A9F]">
                     {project.category} · {project.year}
                   </div>
                   <h2
                     id="project-modal-title"
-                    className="text-3xl font-bold tracking-[-0.04em] sm:text-4xl"
+                    className="text-3xl font-extrabold tracking-[-0.04em] sm:text-4xl"
                   >
                     {project.title}
                   </h2>
+                  <p className="mt-2 font-editorial text-2xl italic text-[#E63329]">
+                    {project.verdict}
+                  </p>
                 </div>
 
-                <div className="font-mono text-xs text-[#6E6E73] dark:text-[#8E8E93]">
+                <div className="font-mono text-xs text-[#5C5C60] dark:text-[#9A9A9F]">
                   {project.repoLabel}
                 </div>
               </div>
@@ -123,35 +126,35 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               {/* Problem / Solution / Architecture Grid */}
               <div className="mb-8 grid grid-cols-1 gap-8 md:grid-cols-3">
                 <div>
-                  <h3 className="mb-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[#FF4D00]">
+                  <h3 className="mb-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[#E63329]">
                     01 / Проблема
                   </h3>
-                  <p className="text-sm leading-[1.65] text-[#6E6E73] dark:text-[#8E8E93]">
+                  <p className="text-sm leading-[1.65] text-[#5C5C60] dark:text-[#9A9A9F]">
                     {project.problem}
                   </p>
                 </div>
 
                 <div>
-                  <h3 className="mb-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[#FF4D00]">
+                  <h3 className="mb-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[#E63329]">
                     02 / Решение
                   </h3>
-                  <p className="text-sm leading-[1.65] text-[#6E6E73] dark:text-[#8E8E93]">
+                  <p className="text-sm leading-[1.65] text-[#5C5C60] dark:text-[#9A9A9F]">
                     {project.solution}
                   </p>
                 </div>
 
                 <div>
-                  <h3 className="mb-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[#FF4D00]">
+                  <h3 className="mb-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[#E63329]">
                     03 / Архитектура
                   </h3>
-                  <p className="text-sm leading-[1.65] text-[#6E6E73] dark:text-[#8E8E93]">
+                  <p className="text-sm leading-[1.65] text-[#5C5C60] dark:text-[#9A9A9F]">
                     {project.architecture}
                   </p>
                 </div>
               </div>
 
               {/* Metrics Strip */}
-              <div className="mb-8 grid grid-cols-1 divide-y divide-black/10 border-y border-black/10 sm:grid-cols-3 sm:divide-x sm:divide-y-0 dark:divide-white/10 dark:border-white/10">
+              <div className="mb-8 grid grid-cols-1 divide-y divide-black/15 border-y border-black/15 sm:grid-cols-3 sm:divide-x sm:divide-y-0 dark:divide-white/15 dark:border-white/15">
                 {project.metrics.map((metric, i) => (
                   <div
                     key={metric.label}
@@ -163,10 +166,10 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                           : 'sm:pl-6'
                     }`}
                   >
-                    <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#6E6E73] dark:text-[#8E8E93]">
+                    <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#5C5C60] dark:text-[#9A9A9F]">
                       {metric.label}
                     </div>
-                    <div className="mt-1.5 font-mono text-base font-semibold tabular-nums text-[#111111] dark:text-[#F5F5F3]">
+                    <div className="mt-1.5 font-mono text-base font-semibold tabular-nums text-[#0A0A0A] dark:text-[#F4F3EF]">
                       {metric.value}
                     </div>
                   </div>
@@ -176,10 +179,10 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               {/* Stack & External Links */}
               <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <div className="mb-1.5 font-mono text-[10px] uppercase tracking-[0.08em] text-[#6E6E73] dark:text-[#8E8E93]">
+                  <div className="mb-1.5 font-mono text-[10px] uppercase tracking-[0.08em] text-[#5C5C60] dark:text-[#9A9A9F]">
                     Технологический стек
                   </div>
-                  <div className="font-mono text-xs uppercase tracking-[0.05em] text-[#111111] dark:text-[#F5F5F3]">
+                  <div className="font-mono text-xs uppercase tracking-[0.05em] text-[#0A0A0A] dark:text-[#F4F3EF]">
                     {project.stack.join(' · ')}
                   </div>
                 </div>
@@ -189,7 +192,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                     href={project.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group inline-flex items-center gap-2 border border-[#111111] bg-[#111111] px-4 py-2.5 font-mono text-xs font-medium uppercase tracking-[0.07em] text-[#F5F5F3] transition-colors hover:border-[#FF4D00] hover:bg-[#FF4D00] hover:text-white dark:border-[#F5F5F3] dark:bg-[#F5F5F3] dark:text-[#111111] dark:hover:border-[#FF4D00] dark:hover:bg-[#FF4D00] dark:hover:text-white"
+                    className="group inline-flex items-center gap-2 border border-[#0A0A0A] bg-[#0A0A0A] px-4 py-2.5 font-mono text-xs font-semibold uppercase tracking-[0.07em] text-[#F7F6F2] transition-colors hover:border-[#E63329] hover:bg-[#E63329] hover:text-white dark:border-[#F4F3EF] dark:bg-[#F4F3EF] dark:text-[#0A0A0A] dark:hover:border-[#E63329] dark:hover:bg-[#E63329] dark:hover:text-white"
                   >
                     <span>Код на GitHub</span>
                     <SpringArrow />
@@ -199,9 +202,9 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group inline-flex items-center gap-2 border border-black/15 bg-white px-4 py-2.5 font-mono text-xs font-medium uppercase tracking-[0.07em] text-[#111111] transition-colors hover:border-[#111111] dark:border-white/15 dark:bg-[#0E0E10] dark:text-[#F5F5F3] dark:hover:border-[#F5F5F3]"
+                      className="group inline-flex items-center gap-2 border border-black/20 bg-white px-4 py-2.5 font-mono text-xs font-semibold uppercase tracking-[0.07em] text-[#0A0A0A] transition-colors hover:border-[#E63329] hover:text-[#E63329] dark:border-white/20 dark:bg-[#0B0B0C] dark:text-[#F4F3EF] dark:hover:border-[#E63329] dark:hover:text-[#E63329]"
                     >
-                      <span>Демо</span>
+                      <span>Живое демо</span>
                       <SpringArrow />
                     </a>
                   )}
