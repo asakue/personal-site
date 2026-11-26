@@ -2,7 +2,12 @@ import { useEffect } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { X } from 'lucide-react';
 import type { ProjectItem } from '../data/profile';
-import { SpringArrow, SWISS_EASE } from './MotionPrimitives';
+import {
+  SpringArrow,
+  SWISS_EASE,
+  TactileButton,
+  TactileLink,
+} from './MotionPrimitives';
 
 interface ProjectModalProps {
   project: ProjectItem | null;
@@ -80,14 +85,14 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 </span>
               </div>
 
-              <button
+              <TactileButton
                 type="button"
                 onClick={onClose}
                 aria-label="Закрыть паспорт проекта"
                 className="inline-flex h-9 w-9 items-center justify-center border border-black/20 bg-white text-[#0A0A0A] transition-colors hover:border-[#E63329] hover:bg-[#E63329] hover:text-white dark:border-white/20 dark:bg-[#0B0B0C] dark:text-[#F4F3EF] dark:hover:border-[#E63329] dark:hover:bg-[#E63329]"
               >
                 <X className="h-4 w-4" />
-              </button>
+              </TactileButton>
             </div>
 
             {/* High-Resolution Preview */}
@@ -188,7 +193,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3 shrink-0">
-                  <a
+                  <TactileLink
                     href={project.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -196,9 +201,9 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                   >
                     <span>Код на GitHub</span>
                     <SpringArrow />
-                  </a>
+                  </TactileLink>
                   {project.liveUrl && (
-                    <a
+                    <TactileLink
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -206,7 +211,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                     >
                       <span>Живое демо</span>
                       <SpringArrow />
-                    </a>
+                    </TactileLink>
                   )}
                 </div>
               </div>

@@ -8,7 +8,7 @@ import {
 } from 'motion/react';
 import { Menu, X } from 'lucide-react';
 import { PROFILE } from '../data/profile';
-import { SpringArrow, TACTILE_SPRING } from './MotionPrimitives';
+import { SpringArrow, TACTILE_SPRING, TactileLink } from './MotionPrimitives';
 
 interface HeaderProps {
   theme: 'light' | 'dark';
@@ -167,14 +167,14 @@ export function Header({ theme, onToggleTheme, onNavigate }: HeaderProps) {
             })}
           </div>
 
-          <a
+          <TactileLink
             href="#contacts"
             onClick={(e) => handleLinkClick(e, '#contacts')}
             className="group hidden sm:inline-flex items-center gap-1.5 border border-[#0A0A0A] bg-[#0A0A0A] px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#F7F6F2] transition-colors duration-150 hover:border-[#E63329] hover:bg-[#E63329] hover:text-white whitespace-nowrap shrink-0 dark:border-[#F4F3EF] dark:bg-[#F4F3EF] dark:text-[#0A0A0A] dark:hover:border-[#E63329] dark:hover:bg-[#E63329] dark:hover:text-white"
           >
             <span>Написать</span>
             <SpringArrow />
-          </a>
+          </TactileLink>
 
           <button
             type="button"

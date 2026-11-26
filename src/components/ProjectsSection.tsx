@@ -2,12 +2,15 @@ import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { PROFILE, type ProjectItem } from '../data/profile';
 import {
+  ARROW_SPRING,
   FadeInBlock,
   MaskedLineReveal,
   ParallaxMedia,
   SpringArrow,
   SWISS_EASE,
   TACTILE_SPRING,
+  TactileButton,
+  TactileLink,
 } from './MotionPrimitives';
 
 interface ProjectsSectionProps {
@@ -176,34 +179,34 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                   </div>
 
                   <div className="flex flex-wrap items-center gap-4">
-                    <button
+                    <TactileButton
                       type="button"
                       onClick={() => onSelectProject(featuredProject)}
-                      className="group/btn inline-flex items-center gap-1.5 border border-[#0A0A0A] bg-[#0A0A0A] px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.07em] text-[#F7F6F2] transition-colors hover:border-[#E63329] hover:bg-[#E63329] hover:text-white dark:border-[#F4F3EF] dark:bg-[#F4F3EF] dark:text-[#0A0A0A] dark:hover:border-[#E63329] dark:hover:bg-[#E63329] dark:hover:text-white"
+                      className="inline-flex items-center gap-1.5 border border-[#0A0A0A] bg-[#0A0A0A] px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.07em] text-[#F7F6F2] transition-colors hover:border-[#E63329] hover:bg-[#E63329] hover:text-white dark:border-[#F4F3EF] dark:bg-[#F4F3EF] dark:text-[#0A0A0A] dark:hover:border-[#E63329] dark:hover:bg-[#E63329] dark:hover:text-white"
                     >
                       <span>Паспорт работы</span>
                       <SpringArrow />
-                    </button>
+                    </TactileButton>
                     {featuredProject.liveUrl && (
-                      <a
+                      <TactileLink
                         href={featuredProject.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group/demo inline-flex items-center gap-1 font-mono text-[11px] font-semibold uppercase tracking-[0.07em] text-[#E63329] hover:underline"
+                        className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold uppercase tracking-[0.07em] text-[#E63329] hover:underline"
                       >
                         <span>Живое демо</span>
                         <SpringArrow />
-                      </a>
+                      </TactileLink>
                     )}
-                    <a
+                    <TactileLink
                       href={featuredProject.repoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group/repo inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.07em] text-[#5C5C60] hover:text-[#0A0A0A] dark:text-[#9A9A9F] dark:hover:text-[#F4F3EF]"
+                      className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.07em] text-[#5C5C60] transition-colors hover:text-[#0A0A0A] dark:text-[#9A9A9F] dark:hover:text-[#F4F3EF]"
                     >
                       <span>GitHub</span>
                       <SpringArrow />
-                    </a>
+                    </TactileLink>
                   </div>
                 </div>
               </div>
@@ -299,23 +302,23 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                       {project.stack.join(' · ')}
                     </div>
                     <div className="flex items-center gap-4 shrink-0">
-                      <button
+                      <TactileButton
                         type="button"
                         onClick={() => onSelectProject(project)}
-                        className="group/btn inline-flex items-center gap-1 font-mono text-[11px] font-semibold uppercase tracking-[0.07em] text-[#0A0A0A] transition-colors hover:text-[#E63329] whitespace-nowrap dark:text-[#F4F3EF] dark:hover:text-[#E63329]"
+                        className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold uppercase tracking-[0.07em] text-[#0A0A0A] transition-colors hover:text-[#E63329] whitespace-nowrap dark:text-[#F4F3EF] dark:hover:text-[#E63329]"
                       >
                         <span>Паспорт</span>
                         <SpringArrow />
-                      </button>
-                      <a
+                      </TactileButton>
+                      <TactileLink
                         href={project.repoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group/repo inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.07em] text-[#5C5C60] transition-colors hover:text-[#E63329] whitespace-nowrap dark:text-[#9A9A9F] dark:hover:text-[#E63329]"
+                        className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.07em] text-[#5C5C60] transition-colors hover:text-[#E63329] whitespace-nowrap dark:text-[#9A9A9F] dark:hover:text-[#E63329]"
                       >
                         <span>GitHub</span>
                         <SpringArrow />
-                      </a>
+                      </TactileLink>
                     </div>
                   </div>
                 </article>
@@ -371,23 +374,23 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                   </div>
 
                   <div className="flex flex-wrap items-center gap-4">
-                    <button
+                    <TactileButton
                       type="button"
                       onClick={() => onSelectProject(invertedProject)}
-                      className="group/btn inline-flex items-center gap-1.5 border border-[#F4F3EF] bg-[#F4F3EF] px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.07em] text-[#0A0A0A] transition-colors hover:border-[#E63329] hover:bg-[#E63329] hover:text-white"
+                      className="inline-flex items-center gap-1.5 border border-[#F4F3EF] bg-[#F4F3EF] px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.07em] text-[#0A0A0A] transition-colors hover:border-[#E63329] hover:bg-[#E63329] hover:text-white"
                     >
                       <span>Паспорт работы</span>
                       <SpringArrow />
-                    </button>
-                    <a
+                    </TactileButton>
+                    <TactileLink
                       href={invertedProject.repoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group/repo inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.07em] text-[#A2A2A8] hover:text-[#E63329]"
+                      className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.07em] text-[#A2A2A8] transition-colors hover:text-[#E63329]"
                     >
                       <span>GitHub</span>
                       <SpringArrow />
-                    </a>
+                    </TactileLink>
                   </div>
                 </div>
               </div>
@@ -464,16 +467,24 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                         <span className="font-mono text-xs text-[#5C5C60] tabular-nums dark:text-[#9A9A9F]">
                           {project.year}
                         </span>
-                        <span
-                          className={`font-mono text-sm transition-transform duration-200 ${
+                        <motion.span
+                          animate={
+                            prefersReducedMotion
+                              ? undefined
+                              : isActive
+                                ? { x: 3.5, y: -3.5 }
+                                : { x: 0, y: 0 }
+                          }
+                          transition={ARROW_SPRING}
+                          className={`inline-block font-mono text-sm transition-colors will-change-transform ${
                             isActive
-                              ? 'translate-x-0.5 -translate-y-0.5 text-[#E63329]'
+                              ? 'text-[#E63329]'
                               : 'text-[#5C5C60] dark:text-[#9A9A9F]'
                           }`}
                           aria-hidden="true"
                         >
                           ↗
-                        </span>
+                        </motion.span>
                       </div>
                     </button>
 
@@ -498,22 +509,23 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                             {project.solution}
                           </p>
                           <div className="mt-4 flex items-center gap-4">
-                            <button
+                            <TactileButton
                               type="button"
                               onClick={() => onSelectProject(project)}
-                              className="inline-flex items-center gap-1.5 border border-[#0A0A0A] bg-[#0A0A0A] px-3.5 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#F7F6F2] dark:border-[#F4F3EF] dark:bg-[#F4F3EF] dark:text-[#0A0A0A]"
+                              className="inline-flex items-center gap-1.5 border border-[#0A0A0A] bg-[#0A0A0A] px-3.5 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#F7F6F2] transition-colors hover:border-[#E63329] hover:bg-[#E63329] hover:text-white dark:border-[#F4F3EF] dark:bg-[#F4F3EF] dark:text-[#0A0A0A] dark:hover:border-[#E63329] dark:hover:bg-[#E63329] dark:hover:text-white"
                             >
                               <span>Полный паспорт</span>
                               <SpringArrow />
-                            </button>
-                            <a
+                            </TactileButton>
+                            <TactileLink
                               href={project.repoUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#5C5C60] hover:text-[#E63329] dark:text-[#9A9A9F]"
+                              className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.06em] text-[#5C5C60] transition-colors hover:text-[#E63329] dark:text-[#9A9A9F] dark:hover:text-[#E63329]"
                             >
-                              GitHub ↗
-                            </a>
+                              <span>GitHub</span>
+                              <SpringArrow />
+                            </TactileLink>
                           </div>
                         </motion.div>
                       )}
@@ -547,12 +559,13 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                     </span>
                   </div>
 
-                  <div className="overflow-hidden border-b border-black/12 bg-[#E9E7E0] dark:border-white/12 dark:bg-[#19191C]">
-                    <img
+                  <div className="border-b border-black/12 dark:border-white/12">
+                    <ParallaxMedia
                       src={activeCatalogProject.image}
                       alt={activeCatalogProject.imageAlt}
-                      referrerPolicy="no-referrer"
-                      className="aspect-[16/10] w-full object-cover"
+                      fallbackTitle={activeCatalogProject.title}
+                      fallbackIndex={`№ ${activeCatalogProject.index}`}
+                      aspectClass="aspect-[16/10]"
                     />
                   </div>
 
@@ -595,24 +608,24 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                     </div>
 
                     <div className="flex items-center justify-between border-t border-black/12 pt-4 dark:border-white/12">
-                      <button
+                      <TactileButton
                         type="button"
                         onClick={() => onSelectProject(activeCatalogProject)}
-                        className="group inline-flex items-center gap-1.5 border border-[#0A0A0A] bg-[#0A0A0A] px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.07em] text-[#F7F6F2] transition-colors hover:border-[#E63329] hover:bg-[#E63329] hover:text-white dark:border-[#F4F3EF] dark:bg-[#F4F3EF] dark:text-[#0A0A0A] dark:hover:border-[#E63329] dark:hover:bg-[#E63329] dark:hover:text-white"
+                        className="inline-flex items-center gap-1.5 border border-[#0A0A0A] bg-[#0A0A0A] px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.07em] text-[#F7F6F2] transition-colors hover:border-[#E63329] hover:bg-[#E63329] hover:text-white dark:border-[#F4F3EF] dark:bg-[#F4F3EF] dark:text-[#0A0A0A] dark:hover:border-[#E63329] dark:hover:bg-[#E63329] dark:hover:text-white"
                       >
                         <span>Открыть детали</span>
                         <SpringArrow />
-                      </button>
+                      </TactileButton>
 
-                      <a
+                      <TactileLink
                         href={activeCatalogProject.repoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.07em] text-[#5C5C60] transition-colors hover:text-[#E63329] dark:text-[#9A9A9F] dark:hover:text-[#E63329]"
+                        className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.07em] text-[#5C5C60] transition-colors hover:text-[#E63329] dark:text-[#9A9A9F] dark:hover:text-[#E63329]"
                       >
                         <span>Репозиторий</span>
                         <SpringArrow />
-                      </a>
+                      </TactileLink>
                     </div>
                   </div>
                 </motion.div>
@@ -632,24 +645,27 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                 Нишевые эксперименты на GitHub
               </h3>
             </div>
-            <a
+            <TactileLink
               href={`${PROFILE.identity.githubUrl}?tab=repositories`}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.07em] text-[#5C5C60] transition-colors hover:text-[#E63329] dark:text-[#9A9A9F] dark:hover:text-[#E63329]"
+              className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.07em] text-[#5C5C60] transition-colors hover:text-[#E63329] dark:text-[#9A9A9F] dark:hover:text-[#E63329]"
             >
               <span>Все {PROFILE.identity.publicReposCount} репозиториев</span>
               <SpringArrow />
-            </a>
+            </TactileLink>
           </div>
 
           <div className="divide-y divide-black/15 border-b border-black/20 dark:divide-white/15 dark:border-white/20">
             {PROFILE.labRepos.map((repo) => (
-              <a
+              <motion.a
                 key={repo.code}
                 href={repo.url}
                 target="_blank"
                 rel="noopener noreferrer"
+                initial="rest"
+                whileHover={prefersReducedMotion ? undefined : 'hover'}
+                whileTap={prefersReducedMotion ? undefined : 'tap'}
                 className="group grid grid-cols-1 items-baseline gap-2 py-4 transition-colors duration-150 hover:bg-[#0A0A0A] hover:text-[#F7F6F2] sm:grid-cols-12 sm:gap-4 sm:px-4 dark:hover:bg-[#F4F3EF] dark:hover:text-[#0A0A0A]"
               >
                 <span className="font-mono text-[11px] font-semibold text-[#E63329] tabular-nums sm:col-span-1">
@@ -669,7 +685,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                   <span>{repo.year}</span>
                   <SpringArrow className="text-[#E63329]" />
                 </span>
-              </a>
+              </motion.a>
             ))}
           </div>
         </FadeInBlock>

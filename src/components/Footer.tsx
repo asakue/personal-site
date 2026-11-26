@@ -1,5 +1,11 @@
 import { PROFILE, type ContactItem } from '../data/profile';
-import { FadeInBlock, MaskedLineReveal, SpringArrow } from './MotionPrimitives';
+import {
+  FadeInBlock,
+  MaskedLineReveal,
+  SpringArrow,
+  TactileButton,
+  TactileLink,
+} from './MotionPrimitives';
 
 interface FooterProps {
   onCopy: (value: string, label: string) => void;
@@ -70,16 +76,16 @@ export function Footer({ onCopy, onScrollTop }: FooterProps) {
 
               <div className="flex items-center gap-5 sm:col-span-3 sm:justify-end">
                 {contact.copyable && (
-                  <button
+                  <TactileButton
                     type="button"
                     onClick={() => handleContactAction(contact)}
                     className="font-mono text-[11px] uppercase tracking-[0.07em] text-[#9A9A9F] transition-colors group-hover:text-white/90 hover:underline whitespace-nowrap"
                   >
                     Копировать
-                  </button>
+                  </TactileButton>
                 )}
 
-                <a
+                <TactileLink
                   href={contact.href}
                   target={contact.external ? '_blank' : undefined}
                   rel={contact.external ? 'noopener noreferrer' : undefined}
@@ -87,7 +93,7 @@ export function Footer({ onCopy, onScrollTop }: FooterProps) {
                 >
                   <span>Открыть</span>
                   <SpringArrow />
-                </a>
+                </TactileLink>
               </div>
             </div>
           ))}
@@ -116,19 +122,14 @@ export function Footer({ onCopy, onScrollTop }: FooterProps) {
             </a>
           </div>
 
-          <button
+          <TactileButton
             type="button"
             onClick={onScrollTop}
             className="group inline-flex items-center gap-2 border border-white/20 bg-transparent px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[#F4F3EF] transition-colors duration-150 hover:border-[#E63329] hover:bg-[#E63329] hover:text-white whitespace-nowrap"
           >
-            <span
-              aria-hidden="true"
-              className="inline-block transition-transform duration-150 group-hover:-translate-y-0.5"
-            >
-              ↑
-            </span>
+            <SpringArrow direction="up" />
             <span>Наверх</span>
-          </button>
+          </TactileButton>
         </div>
       </div>
     </footer>

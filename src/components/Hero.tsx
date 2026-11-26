@@ -3,6 +3,8 @@ import {
   FadeInBlock,
   MaskedLineReveal,
   SpringArrow,
+  TactileButton,
+  TactileLink,
 } from './MotionPrimitives';
 
 interface HeroProps {
@@ -67,21 +69,16 @@ export function Hero({ onNavigate }: HeroProps) {
             </p>
 
             <div className="flex flex-wrap items-center gap-3.5 lg:col-span-5 lg:justify-end">
-              <button
+              <TactileButton
                 type="button"
                 onClick={() => onNavigate('#projects')}
                 className="group inline-flex items-center gap-2.5 border border-[#0A0A0A] bg-[#0A0A0A] px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#F7F6F2] transition-colors duration-150 hover:border-[#E63329] hover:bg-[#E63329] hover:text-white whitespace-nowrap dark:border-[#F4F3EF] dark:bg-[#F4F3EF] dark:text-[#0A0A0A] dark:hover:border-[#E63329] dark:hover:bg-[#E63329] dark:hover:text-white"
               >
                 <span>Смотреть 04 работы</span>
-                <span
-                  aria-hidden="true"
-                  className="inline-block transition-transform duration-150 group-hover:translate-y-0.5"
-                >
-                  ↓
-                </span>
-              </button>
+                <SpringArrow direction="down" />
+              </TactileButton>
 
-              <a
+              <TactileLink
                 href={PROFILE.identity.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -89,7 +86,7 @@ export function Hero({ onNavigate }: HeroProps) {
               >
                 <span>github.com/{PROFILE.identity.handle}</span>
                 <SpringArrow />
-              </a>
+              </TactileLink>
             </div>
           </FadeInBlock>
         </div>
